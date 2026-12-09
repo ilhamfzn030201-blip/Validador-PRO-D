@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest">
+<title>VALIDATOR PRO</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e5edf7;background:#0b1220;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}.top{background:#111c2e;color:#fff;padding:22px 18px 18px}.top h1{margin:0;font-size:23px;letter-spacing:1px}.top p{margin:5px 0 0;color:#c6d5e4;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.card{background:#151f30;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 3px 14px #142a4010}
+h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.wide{grid-column:auto}label{font-size:12px;font-weight:700;color:#a9b8ca}input,select,textarea{width:100%;padding:11px;border:1px solid #39485d;border-radius:10px;font:inherit;background:#0f1928;color:#e5edf7}input:focus,select:focus{outline:2px solid #8bb9e8;border-color:#397fbd}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#1769aa;color:#fff}.secondary{background:#29384d;color:#e5edf7}.typeform-btn{background:linear-gradient(135deg,#6d4aff,#a855f7);color:#fff;box-shadow:0 3px 10px #8b5cf633}.typeform-btn:active{filter:brightness(1.12);transform:translateY(1px)}.danger{background:#482b35;color:#ffc5cc}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.hint{font-size:11px;color:#718096;margin-top:4px}.record{border:1px solid #344258;border-radius:12px;padding:12px;margin-top:10px}.record pre{white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;margin:0 0 10px}.record .actions{display:flex;gap:7px}.record .actions button{flex:1;padding:8px}.area-section{border:1px solid #3b4d65;border-radius:13px;padding:11px;margin-top:12px;background:#101b2b}.area-heading{font-size:14px;font-weight:800;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #3b4d65;color:#dcecff;display:flex;align-items:center;justify-content:space-between;gap:10px}.area-toggle,.all-area-toggle{background:transparent;color:#b9dcff;padding:3px 9px;font-size:18px;line-height:1;border:1px solid #3b4d65;border-radius:8px;min-width:34px}.area-content[hidden]{display:none}.area-section.area-sfp{background:#10243a;border-color:#2874ad}.area-section.area-dim{background:#251b3a;border-color:#8056b5}.area-section.area-fgw{background:#142f29;border-color:#398b68}.area-sfp .area-heading{color:#8ecbff;border-color:#2874ad}.area-dim .area-heading{color:#d2adff;border-color:#8056b5}.area-fgw .area-heading{color:#91e0b8;border-color:#398b68}.area-sfp .record{border-color:#2874ad}.area-dim .record{border-color:#8056b5}.area-fgw .record{border-color:#398b68}.card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.card-heading h2{margin:0}.card-toggle{background:#29384d;color:#dcecff;border:1px solid #465a75;border-radius:9px;min-width:38px;padding:5px 10px;font-size:20px;line-height:1}.collapsible-content[hidden]{display:none}.unit-out{width:100%;margin:0 0 9px;background:#29384d;color:#d7e2ef}.unit-out.done{background:#176b45;color:#fff}.muted{color:#718096;font-size:12px}.checkitem{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #344258;border-radius:10px;font-size:13px;font-weight:600}.checkitem input{width:18px;height:18px;flex:0 0 auto}.tag{display:inline-block;background:#203b59;color:#b9dcff;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>VALIDATOR PRO</h1><p>Vehicle validation • Catatan ritase harian</p></header>
+<main>
+<section class="card collapsible-card" id="formCard">
+<div class="card-heading"><h2 id="formTitle">Input Validasi</h2><button class="card-toggle" type="button" aria-expanded="false" aria-controls="entryForm" title="Buka Input Validasi">⌄</button></div>
+<form id="entryForm" class="collapsible-content" hidden>
+<div class="grid">
+<div class="field"><label for="date">TANGGAL</label><input id="date" type="date" required></div>
+<div class="field"><label for="shift">SHIFT</label><select id="shift"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+<div class="field"><label for="name">NAMA</label><select id="name"><option>Muhammad Ilham Fauzan</option><option>Ian Bastian</option><option>Hanif Al Fikri</option></select></div>
+<div class="field wide"><label for="area">AREA</label><select id="area"><option>SFP RRP</option><option>DIM PMID</option><option>FGW PMID</option></select></div>
+<div class="field"><label for="type">TYPE</label><select id="type"><option value="U">U</option><option value="L">L</option></select></div>
+<div class="field wide"><label for="code">KODE</label><select id="code"></select><div class="hint">Kode mengikuti area. Pilih “Lainnya” untuk mengisi kode sendiri.</div></div>
+<div class="field wide"><label for="plan">TIME PLAN MANUAL (JIKA TIDAK ADA PLANNING)</label><input id="plan" type="time"></div>
+<div class="field"><label for="timeIn">TIME IN</label><input id="timeIn" type="time"></div>
+<div class="field"><label for="timeOut">TIME OUT</label><input id="timeOut" type="time"></div>
+<div class="field wide"><label for="vehicle">NO. VEHICLE</label><select id="vehicle"><option value="">Pilih kendaraan</option><option>B 9295 UEA</option><option>B 9454 UWV</option><option>B 9015 UFZ</option><option>B 9342 UWY</option><option>B 9299 UEA</option><option>B 9293 UEA</option><option>B 9297 UEA</option><option>B 9301 UEA</option><option>B 9748 FEH</option><option>B 9174 UIZ</option><option>B 9344 UWY</option><option value="other">Lainnya…</option></select></div>
+<div class="field wide" id="otherVehicleWrap" hidden><label for="otherVehicle">NOMOR KENDARAAN LAIN</label><input id="otherVehicle" placeholder="Contoh: B 1234 ABC"></div>
+<div class="field"><label for="urgency">STATUS</label><select id="urgency"><option value="">Normal</option><option value="URGENT">URGENT</option></select></div>
+<div class="field"><label for="note">NOTE</label><select id="note"><option>OK ✅</option><option>Bongkar-Muat OK ✅</option><option value="__other">Lainnya</option></select><div id="customNoteWrap" hidden><input id="customNote" placeholder="Tulis note manual"></div></div>
+<div class="field wide"><label for="extraNote">CATATAN TAMBAHAN (OPSIONAL)</label><input id="extraNote" placeholder="Catatan tambahan"></div>
+</div>
+<div class="row" style="margin-top:15px"><button class="primary" type="submit" id="saveBtn">Simpan Data</button><button class="secondary" type="button" id="resetBtn">Reset</button></div>
+</form>
+</section>
+<section class="card collapsible-card" id="planningCard">
+<div class="card-heading"><h2>Paste Planning Otomatis</h2><button class="card-toggle" type="button" aria-expanded="false" aria-controls="planningContent" title="Buka Paste Planning">⌄</button></div>
+<div id="planningContent" class="collapsible-content" hidden>
+<p class="muted">Paste planning dengan judul area SFP, DIM PMID, dan FGW PMID. Cukup tulis jam masuk + aktivitas; jam selesai tidak diperlukan.</p>
+<div class="field"><label for="planningPaste">ISI PLANNING</label><textarea id="planningPaste" rows="9" placeholder="PLANNING SFP
+06:00 — U-LEAF SFP-RIT 1
+07:15 — L-DIM SFP41-RIT1
+
+PLANNING DIM PMID
+07:15 — Return to KR7 Rit 1
+
+PLANNING FGW PMID
+07:00 — L-LC1"></textarea></div>
+<div class="row" style="margin-top:10px"><button class="primary" type="button" id="parsePlanning">Proses Planning</button><button class="secondary" type="button" id="clearPlanning">Kosongkan</button></div>
+<div id="planningStatus" class="hint" aria-live="polite"></div>
+<div id="planningQueue"></div>
+</div>
+</section>
+<section class="card" id="historyCard">
+<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Riwayat Validasi</h2><span class="tag" id="total">0 ritase</span></div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="filterDate">FILTER TANGGAL</label><input type="date" id="filterDate"></div>
+<div class="field"><label for="search">CARI</label><input id="search" placeholder="Area / kode / kendaraan"></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="secondary" id="copyReport">Salin Laporan Harian</button><button class="secondary" id="exportData">Backup Data</button><button class="secondary" id="importBtn">Restore</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<div id="records"></div>
+<div class="row" style="margin-top:14px"><button class="danger" id="deleteAll" type="button" style="width:100%">Hapus Semua Data</button></div>
+</section>
+<p class="muted">Data disimpan di browser perangkat ini. Backup berkala agar data aman saat ganti HP atau membersihkan data browser.</p>
+</main>
+<script>
+const codes={
+ "SFP RRP":["DIM SFP 41","FG SFP 41","WDC"],
+ "DIM PMID":["RETURN KR06","RETURN KR07","KR06","KR07","RR KR06","RR KR07"],
+ "FGW PMID":["LC","DC"]
+};
+const $=id=>document.getElementById(id);
+function setCardOpen(cardId,open){
+ const card=$(cardId);if(!card)return;
+ const content=cardId==="formCard"?$("entryForm") : $("planningContent");
+ const btn=card.querySelector(".card-toggle");
+ if(content)content.hidden=!open;
+ if(btn){btn.textContent=open?"⌃":"⌄";btn.setAttribute("aria-expanded",String(open));btn.title=(open?"Lipat ":"Buka ")+(cardId==="formCard"?"Input Validasi":"Paste Planning");}
+}
+document.querySelectorAll(".card-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+ const card=btn.closest(".collapsible-card");const content=card.id==="formCard"?$("entryForm") : $("planningContent");setCardOpen(card.id,!!content.hidden);
+}));
+let entries=JSON.parse(localStorage.getItem("validatorProEntries")||"[]"), editing=null;
+const SHIFT_KEY="validatorProSelectedShift";
+const AREA_KEY="validatorProSelectedArea";
+const savedArea=localStorage.getItem(AREA_KEY); if(savedArea && [...$("area").options].some(o=>o.value===savedArea || o.text===savedArea)) $("area").value=savedArea;
+const savedShift=localStorage.getItem(SHIFT_KEY); if(savedShift) $("shift").value=savedShift;
+$("shift").addEventListener("change",()=>localStorage.setItem(SHIFT_KEY,$("shift").value));
+
+const DATE_KEY="validatorProSelectedDate";
+const today=new Date();
+const todayLocal=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("date").value=localStorage.getItem(DATE_KEY)||todayLocal;
+$("date").addEventListener("change",()=>localStorage.setItem(DATE_KEY,$("date").value));
+function updateCodes(keep=false){
+ const area=$("area").value, old=$("code").value; $("code").innerHTML="";
+ codes[area].forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("code").append(o)});
+ let other=document.createElement("option");other.value="__other";other.textContent="Lainnya…";$("code").append(other);
+ if(keep&&[...$("code").options].some(o=>o.value===old))$("code").value=old;
+ showOtherCode();
+}
+function showOtherCode(){
+ let is=$("code").value==="__other";let wrap=$("otherCodeWrap");
+ if(is&&!wrap){wrap=document.createElement("div");wrap.className="field wide";wrap.id="otherCodeWrap";wrap.innerHTML='<label for="otherCode">KODE LAINNYA</label><input id="otherCode" placeholder="Masukkan kode">';$("code").parentElement.append(wrap)}
+ if(wrap)wrap.hidden=!is;
+}
+$("area").addEventListener("change",()=>{localStorage.setItem(AREA_KEY,$("area").value);updateCodes()});
+$("code").addEventListener("change",showOtherCode);
+$("vehicle").addEventListener("change",()=>{$("otherVehicleWrap").hidden=$("vehicle").value!=="other"});
+updateCodes();
+$("note").addEventListener("change",()=>{$("customNoteWrap").hidden=$("note").value!=="__other"});
+function noteValue(){return $("note").value==="__other"?$("customNote").value.trim():$("note").value}
+function vehicle(){return $("vehicle").value==="other"?$("otherVehicle").value.trim():$("vehicle").value}
+function code(){return $("code").value==="__other"?($("otherCode")?.value.trim()||""): $("code").value}
+const PLAN_QUEUE_KEY="validatorProPastedPlanning";
+let pastedPlans=JSON.parse(localStorage.getItem(PLAN_QUEUE_KEY)||"[]");
+function savePastedPlans(){localStorage.setItem(PLAN_QUEUE_KEY,JSON.stringify(pastedPlans));renderPastedPlans()}
+function parsePastedClock(v){const m=String(v).match(/(?:^|\s)(\d{1,2})[:.](\d{2})(?:\s|$)/);if(!m)return "";const h=Number(m[1]),n=Number(m[2]);return h<24&&n<60?String(h).padStart(2,"0")+":"+String(n).padStart(2,"0"):""}
+function parsePastedPlanning(raw){
+ const lines=raw.split(/\r?\n/);let area="",out=[],bad=[];
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i].trim();if(!line)continue;
+  const heading=line.toUpperCase().replace(/[📍:*]/g,"").replace(/[_-]+/g," ").replace(/\\s+/g," ").trim();
+  // Judul area harus berupa satu baris tersendiri, agar nama aktivitas tidak terbaca sebagai judul.
+  if(/^(?:PLANNING\\s+)?SFP(?:\\s+RRP)?$/.test(heading)){area="SFP RRP";continue}
+  if(/^(?:PLANNING\\s+)?DIM(?:\\s+PMID)?$/.test(heading)){area="DIM PMID";continue}
+  if(/^(?:PLANNING\\s+)?FGW(?:\\s+PMID)?$/.test(heading)){area="FGW PMID";continue}
+  const tm=line.match(/^(\d{1,2})[:.](\d{2})\s*(?:—|-|–|\s)\s*(.+)$/);if(!tm){if(/\d/.test(line))bad.push(line);continue}
+  if(!area){bad.push(line);continue}
+  const start=parsePastedClock(tm[1]+":"+tm[2]);let activity=tm[3].trim().replace(/[–—]/g,"-").replace(/\s+/g," ");
+  let type="",code="",display=activity;
+  const prefix=activity.match(/^([LU])\s*[-:]\s*(.+)$/i);
+  if(prefix){type=prefix[1].toUpperCase();activity=prefix[2].trim()}
+  if(area==="SFP RRP"){
+   if(!type){bad.push(line);continue}
+   if(/LEAF/i.test(activity))code="LEAF SFP";
+   else if(/DIM/i.test(activity))code="DIM SFP 41";
+   else if(/FG/i.test(activity))code="FG SFP 41";
+   else {bad.push(line);continue}
+  }else if(area==="DIM PMID"){
+   if(/return\s+to\s+kr\s*0?7/i.test(activity)){type=type||"L";code="RETURN KR07"}
+   else if(/return\s+to\s+kr\s*0?6/i.test(activity)){type=type||"L";code="RETURN KR06"}
+   else if(/kr\s*0?7\s+to\s+pmid/i.test(activity)){type=type||"U";code="KR07"}
+   else if(/kr\s*0?6\s+to\s+pmid/i.test(activity)){type=type||"U";code="KR06"}
+   else {bad.push(line);continue}
+  }else if(area==="FGW PMID"){
+   const lc=activity.match(/\bLC\s*([123])?\b/i),dc=activity.match(/\bDC\s*([123])?\b/i);
+   if(lc){type=type||"L";code="LC"+(lc[1]||"")}else if(dc){type=type||"U";code="DC"+(dc[1]||"")}else{bad.push(line);continue}
+  }
+  out.push({id:"paste_"+Date.now()+"_"+i,date:$("date").value,shift:$("shift").value,area,type,code,start,activity:display});
+ }
+ return {out,bad};
+}
+function renderPastedPlans(){const root=$("planningQueue");if(!root)return;root.innerHTML="";if(!pastedPlans.length){root.innerHTML='<p class="muted">Belum ada planning yang dipaste.</p>';return}
+ pastedPlans.forEach((p,i)=>{const r=document.createElement("div");r.className="record";const pre=document.createElement("pre");pre.textContent=`${p.start} — ${p.activity}\n${p.area} • ${p.type}-${p.code}`;const b=document.createElement("button");b.className="primary";b.textContent="Pakai planning ini";b.onclick=()=>{ $("date").value=p.date||$("date").value;$("shift").value=p.shift||$("shift").value;$("area").value=p.area;updateCodes();let opt=[...$("code").options].some(o=>o.value===p.code);if(opt)$("code").value=p.code;else{$("code").value="__other";showOtherCode();$("otherCode").value=p.code}$("type").value=p.type;$("plan").value=p.start;$("timeIn").value="";$("timeOut").value="";setCardOpen("formCard",true);$("formCard").scrollIntoView({behavior:"smooth",block:"start"});};const del=document.createElement("button");del.className="danger";del.textContent="Hapus";del.onclick=()=>{pastedPlans.splice(i,1);savePastedPlans()};const actions=document.createElement("div");actions.className="actions";actions.append(b,del);r.append(pre,actions);root.append(r)})}
+$("parsePlanning").onclick=()=>{const {out,bad}=parsePastedPlanning($("planningPaste").value);if(!out.length){$("planningStatus").textContent="Belum ada baris yang bisa dibaca. Pastikan judul area dan format jam — aktivitas sudah benar.";return}pastedPlans=out;savePastedPlans();$("planningStatus").textContent=`${out.length} planning berhasil dibaca.`+(bad.length?` ${bad.length} baris dilewati: ${bad.join("; ")}`:"")};
+function processPastedPlanning(){
+ const {out,bad}=parsePastedPlanning($("planningPaste").value);
+ if(!out.length){$("planningStatus").textContent="Belum ada baris yang terbaca. Pastikan ada judul SFP, DIM PMID, FGW PMID dan format jam — aktivitas.";return}
+ pastedPlans=out;savePastedPlans();
+ $("planningStatus").textContent=`${out.length} planning berhasil dibaca dan diurutkan per area berdasarkan jam.`+(bad.length?` ${bad.length} baris dilewati: ${bad.join("; ")}`:"");
+}
+$("parsePlanning").onclick=processPastedPlanning;
+$("planningPaste").addEventListener("paste",()=>setTimeout(processPastedPlanning,80));
+$("clearPlanning").onclick=()=>{$("planningPaste").value="";pastedPlans=[];savePastedPlans();$("planningStatus").textContent="Planning dibersihkan."};
+renderPastedPlans();
+
+function normalizedArea(e){
+ const a=String(e.area||"").trim().toUpperCase().replace(/\s+/g," ");
+ if(a.includes("SFP")) return "SFP RRP";
+ if(a.includes("DIM")) return "DIM PMID";
+ if(a.includes("FGW")) return "FGW PMID";
+ return a;
+}
+function planSortValue(e){
+ const raw=String(e.plan||"").trim();
+ if(!raw||raw.toUpperCase()==="UNPLAN") return Number.MAX_SAFE_INTEGER;
+ const match=raw.match(/(\d{1,2}):(\d{2})/);
+ if(!match) return Number.MAX_SAFE_INTEGER;
+ let mins=Number(match[1])*60+Number(match[2]);
+ // Shift 3 melewati tengah malam: 00:00-05:59 mengikuti 22:00-23:59.
+ if(String(e.shift)==="3" && mins<360) mins+=1440;
+ return mins;
+}
+function areaSortValue(e){
+ const order={"SFP RRP":0,"DIM PMID":1,"FGW PMID":2};
+ return order[normalizedArea(e)]??99;
+}
+function compareRitase(a,b){
+ return areaSortValue(a)-areaSortValue(b) || planSortValue(a)-planSortValue(b) || String(a.plan||"").localeCompare(String(b.plan||"")) || Number(a.id||0)-Number(b.id||0);
+}
+function sortByPlan(list){
+ // Urutan area dikunci: SFP, DIM, FGW. Jam hanya diurutkan di dalam area yang sama.
+ return [...list].sort(compareRitase);
+}
+function makeText(e){
+ let head=e.area+"  "+e.type+"-"+e.code+(e.urgency?" *"+e.urgency+"*":"");
+ return `${head}\nShift : ${e.shift}\nTime Plan : ${e.plan}${e.planEnd?" - "+e.planEnd:""}\nTime In : ${e.timeIn||"-"}\nTime Out : ${e.timeOut||"-"}\nNo Vehicle : ${e.vehicle||"-"}\nNote : ${e.note}${e.extraNote?"\nCatatan : "+e.extraNote:""}`;
+}
+$("entryForm").addEventListener("submit",ev=>{
+ ev.preventDefault();
+ let v=vehicle(), c=code(); if(!c){alert("Lengkapi kode.");return}
+ let n=noteValue();if(!n){alert("Isi note manual terlebih dahulu.");return}let previous=editing!==null?entries.find(x=>x.id===editing):null;let e={id:editing??Date.now(),date:$("date").value,shift:$("shift").value,name:$("name").value,area:$("area").value,type:$("type").value,code:c,plan:$("plan").value || "UNPLAN",timeIn:$("timeIn").value,timeOut:$("timeOut").value,vehicle:v,urgency:$("urgency").value,note:n,extraNote:$("extraNote").value.trim(),typeformChecks:previous?.typeformChecks||[],unitOut:previous?.unitOut||false};
+ const wasEditing=editing!==null;if(wasEditing){entries=entries.map(x=>x.id===editing?e:x)}else entries.push(e);
+ persist();if(wasEditing)moveFormBack();editing=null;render();resetForm();
+});
+function persist(){localStorage.setItem("validatorProEntries",JSON.stringify(entries))}
+function moveFormBack(){const main=document.querySelector("main");main.insertBefore($("formCard"),$("historyCard"))}
+function resetForm(){ setCardOpen("formCard",true); const wasEditing=editing!==null; if(wasEditing)moveFormBack();const keepShift=$("shift").value, keepName=$("name").value, keepArea=$("area").value, keepDate=$("date").value; $("entryForm").reset(); $("shift").value=keepShift; $("name").value=keepName; $("area").value=keepArea; $("date").value=keepDate; localStorage.setItem(AREA_KEY,keepArea); localStorage.setItem(SHIFT_KEY,keepShift); localStorage.setItem(DATE_KEY,keepDate);$("vehicle").dispatchEvent(new Event("change"));$("note").dispatchEvent(new Event("change"));$("plan").value="";updateCodes();$("formTitle").textContent="Input Validasi";$("saveBtn").textContent="Simpan Data";$("resetBtn").textContent="Reset";editing=null}
+$("resetBtn").onclick=resetForm;
+function render(){
+ let q=$("search").value.toLowerCase(),d=$("filterDate").value;
+ let arr=[...entries].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")) || compareRitase(a,b));
+ let filtered=arr.filter(e=>(!d||e.date===d)&&(!q||[e.area,e.code,e.vehicle,e.type].join(" ").toLowerCase().includes(q)));
+ $("total").textContent=entries.length+" ritase";$("records").innerHTML="";
+ if(!filtered.length){$("records").innerHTML='<p class="muted">Belum ada data yang cocok.</p>';return}
+ let groups={};filtered.forEach(e=>(groups[e.date]??=[]).push(e));
+ Object.entries(groups).forEach(([date,list])=>{
+  let h=document.createElement("h3");h.style.cssText="font-size:13px;margin:18px 0 6px";h.textContent=new Date(date+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});$("records").append(h);
+  const areaOrder=["SFP RRP","DIM PMID","FGW PMID"];
+  areaOrder.forEach(area=>{
+   const areaEntries=list.filter(e=>normalizedArea(e)===area);
+   if(!areaEntries.length)return;
+   const areaSection=document.createElement("section");areaSection.className="area-section "+(area==="SFP RRP"?"area-sfp":area==="DIM PMID"?"area-dim":"area-fgw");
+   const areaHeading=document.createElement("h4");areaHeading.className="area-heading";
+   const areaLabel=document.createElement("span");areaLabel.textContent="📍 AREA "+area;
+   const areaToggle=document.createElement("button");areaToggle.type="button";areaToggle.className="area-toggle";areaToggle.textContent="⌃";areaToggle.setAttribute("aria-expanded","true");areaToggle.title="Lipat area";
+   const areaContent=document.createElement("div");areaContent.className="area-content";
+   areaToggle.onclick=()=>{const open=!areaContent.hidden;areaContent.hidden=open;areaToggle.textContent=open?"⌄":"⌃";areaToggle.setAttribute("aria-expanded",String(!open));areaToggle.title=open?"Buka area":"Lipat area"};
+   areaHeading.append(areaLabel,areaToggle);areaSection.append(areaHeading,areaContent);
+   areaEntries.forEach(e=>{let div=document.createElement("div");div.className="record";div.dataset.entryId=e.id;let pre=document.createElement("pre");pre.textContent=makeText(e);div.append(pre);
+   const unitBtn=document.createElement("button");unitBtn.type="button";unitBtn.className="unit-out"+(e.unitOut?" done":"");unitBtn.textContent=e.unitOut?"UNIT KELUAR ✅":"TANDAI UNIT KELUAR";unitBtn.onclick=()=>{e.unitOut=!e.unitOut;persist();render()};div.append(unitBtn);
+  const rawChecks=e.typeformChecks||[];const checks=[!!rawChecks[0],!!rawChecks[1]];
+  const panel=document.createElement("div");panel.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0";
+  [["Time In",0], ["Time Out",1]].forEach(([label,idx])=>{const lab=document.createElement("label");lab.className="checkitem";lab.style.cssText="padding:9px;font-size:12px";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[idx];cb.addEventListener("change",()=>{const arr=[...(e.typeformChecks||[])];arr[idx]=cb.checked;e.typeformChecks=arr;persist();const status=div.querySelector(".tf-status");status.textContent=`Typeform: ${arr.filter(Boolean).length}/2 selesai`;});const span=document.createElement("span");span.textContent=label;lab.append(cb,span);panel.append(lab)});
+  div.append(panel);const status=document.createElement("p");status.className="muted tf-status";status.style.margin="4px 0 10px";status.textContent=`Typeform: ${checks.filter(Boolean).length}/2 selesai`;div.append(status);
+  let actions=document.createElement("div");actions.className="actions";let tf=document.createElement("button");tf.className="typeform-btn";tf.textContent="✦ Typeform";tf.onclick=()=>window.open(TYPEFORM_URL,"_blank","noopener");let edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>editEntry(e.id);let del=document.createElement("button");del.className="danger";del.textContent="Hapus";del.onclick=()=>{if(confirm("Hapus data ini?")){entries=entries.filter(x=>x.id!==e.id);persist();render()}};actions.append(tf,edit,del);div.append(actions);areaContent.append(div)});
+   $("records").append(areaSection);
+  });
+ });
+}
+function editEntry(id){
+ let e=entries.find(x=>x.id===id);if(!e)return;editing=id;
+ $("date").value=e.date;$("shift").value=e.shift;$("name").value=e.name||"Muhammad Ilham Fauzan";$("area").value=e.area;updateCodes();
+ let opt=[...$("code").options].some(o=>o.value===e.code);if(opt)$("code").value=e.code;else{$("code").value="__other";showOtherCode();$("otherCode").value=e.code}
+ $("type").value=e.type;$("plan").value=e.plan==="UNPLAN"?"":e.plan;
+ $("timeIn").value=e.timeIn;$("timeOut").value=e.timeOut;
+ let vehicleOpts=[...$("vehicle").options].some(o=>o.value===e.vehicle);$("vehicle").value=vehicleOpts?e.vehicle:"other";$("vehicle").dispatchEvent(new Event("change"));if(!vehicleOpts)$("otherVehicle").value=e.vehicle;
+ $("urgency").value=e.urgency;const standardNotes=["OK ✅","Bongkar-Muat OK ✅"];if(standardNotes.includes(e.note)){$("note").value=e.note;$("customNote").value=""}else{$("note").value="__other";$("customNote").value=e.note||""}$("note").dispatchEvent(new Event("change"));$("extraNote").value=e.extraNote||"";
+ $("formTitle").textContent="Edit Validasi";$("saveBtn").textContent="Simpan Perubahan";$("resetBtn").textContent="Batal Edit";
+ const target=document.querySelector(`.record[data-entry-id="${id}"]`);if(target){setCardOpen("formCard",true);target.appendChild($("formCard"));$("formCard").scrollIntoView({behavior:"smooth",block:"center"})}
+}
+$("filterDate").onchange=render;$("search").oninput=render;
+async function copyReportText(txt){
+ // Clipboard API hanya tersedia pada konteks aman; fallback ini juga mendukung Chrome Android.
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true}}catch(e){}
+ const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";ta.style.top="0";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+$("copyReport").onclick=async()=>{
+ let d=$("filterDate").value||$("date").value;
+ let arr=sortByPlan(entries.filter(e=>e.date===d));
+ if(!arr.length){alert("Belum ada data pada tanggal tersebut.");return}
+ const areas=["SFP RRP","DIM PMID","FGW PMID"];
+ let sections=areas.map(area=>{
+  let rows=arr.filter(e=>normalizedArea(e)===area);
+  return `📍*AREA ${area}*`+(rows.length?"\n\n"+rows.map(makeText).join("\n\n"):"");
+ });
+ const shift=String(arr[0].shift||$("shift").value||"1");
+ const greetings={"1":"Selamat siang","2":"Selamat malam","3":"Selamat pagi"};
+ const shiftTimes={"1":"06:00–14:00","2":"14:00–22:00","3":"22:00–06:00"};
+ const dateLabel=new Date(d+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+ let txt=`${greetings[shift]||"Selamat siang"} Bapak/Ibu.\nReport Harian Validator D\nArea : SFP, DIM & FGW PMID\nNama : ${arr[0].name||$("name").value||"Muhammad Ilham Fauzan"}\nHari/Tanggal : ${dateLabel}\nShift : Shift ${shift} (${shiftTimes[shift]||"-"})\n\n${sections.join("\n\n")}\n\nDemikian laporan harian validator.\nTerima kasih`;
+ let ok=await copyReportText(txt);
+ if(ok){alert("Laporan berhasil disalin. Salam dan header sudah otomatis sesuai shift. Tinggal tempel di WhatsApp.")}else{window.prompt("Salin laporan di bawah ini:",txt)}
+};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(entries,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-validator-pro.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw 0;if(confirm("Restore akan mengganti riwayat saat ini. Lanjutkan?")){entries=data;persist();render();alert("Backup berhasil dipulihkan.")}}catch{alert("File backup tidak valid.")}ev.target.value=""};
+const TYPEFORM_URL="https://form.typeform.com/to/xwnJWztK";
+$("deleteAll").onclick=()=>{if(!entries.length){alert("Belum ada data untuk dihapus.");return}if(confirm(`Yakin hapus SEMUA ${entries.length} data ritase? Data yang dihapus tidak bisa dikembalikan kecuali punya backup.`)){entries=[];persist();resetForm();render()}};
+
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body></html>
